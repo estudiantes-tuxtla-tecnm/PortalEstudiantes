@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Acceso - Portal de Estudiantes</title>
+    <link rel="icon" href="logo2.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('fondo login.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px; /* Margen para que no pegue a los bordes en cel */
+        }
+
+        .login-card {
+            background-color: white;
+            padding: 40px 50px;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .logos-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            width: 100%; /* Asegura que ocupe el ancho disponible */
+        }
+
+        .logos-header img {
+            /* SOLUCIÓN AL PROBLEMA DE LOS LOGOS: */
+            max-width: 100%; /* Nunca será más ancha que la tarjeta */
+            height: auto;    /* La altura se ajusta sola para no deformarse */
+            object-fit: contain;
+            /* Opcional: max-height para escritorio si la imagen es muy grande */
+            max-height: 60px; 
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #1a335c;
+            box-shadow: 0 0 0 2px rgba(26, 51, 92, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #1B396A;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .login-btn:hover {
+            background-color: #132a4f;
+        }
+
+        .forgot-password {
+            text-align: center;
+            display: block;
+            color: #1B396A;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #1B396A;
+            flex-wrap: wrap; /* Permite que el footer se acomode si no cabe */
+            gap: 10px;
+        }
+
+        .lang-selector, .cookie-notice {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* --- AJUSTES ESPECÍFICOS PARA CELULAR --- */
+        @media (max-width: 600px) {
+            .login-card {
+                padding: 30px 20px; /* Reducimos el relleno interno */
+            }
+            
+            .logos-header {
+                margin-bottom: 20px;
+            }
+            
+            /* En celular permitimos que la imagen use todo el ancho posible */
+            .logos-header img {
+                max-height: none; /* Quitamos restricción de altura */
+                width: 100%;      /* Intentar ocupar el ancho */
+            }
+
+            .footer-bar {
+                justify-content: center; /* Centrar elementos del footer */
+                flex-direction: column;  /* Uno debajo del otro */
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logos-header">
+            <img src="logos.png" alt="Logos Institucionales">
+        </div>
+
+        <form onsubmit="event.preventDefault(); validarLogin();">
+            <div class="input-group">
+                <input type="text" id="usuario" value="24270425" placeholder="Usuario" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+
+            <button type="submit" class="login-btn">Acceder</button>
+        </form>
+
+        <a href="#" class="forgot-password">¿Olvidó su contraseña?</a>
+
+        <div class="footer-bar">
+            <div class="lang-selector">
+                Español - Internacional (es) ▾
+            </div>
+            <div class="cookie-notice">
+                <span class="material-symbols-outlined" style="background:#1B396A; color:white; border-radius:50%; font-size:14px; padding:2px; margin-right:5px;">question_mark</span> Aviso de Cookies
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validarLogin() {
+            var user = document.getElementById("usuario").value;
+            var pass = document.getElementById("password").value;
+            
+            if (user === "24270425" && pass === "5761") {
+                window.location.href = 'inicio.html';
+            } else {
+                alert("Error: Usuario o contraseña incorrectos. Verifique sus datos.");
+            }
+        }
+    </script>
+
+</body>
+</html>
